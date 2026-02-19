@@ -66,6 +66,7 @@ class Url extends ActiveRecord
             'original_url' => 'Original Url',
             'code' => 'Code',
             'status' => 'Status',
+            'redirect_count' => 'Redirect Count',
             'created_at' => 'Created At',
         ];
     }

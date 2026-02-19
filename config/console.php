@@ -15,7 +15,8 @@ $config = [
     ],
     'components' => [
         'cache' => [
-            'class' => 'yii\caching\FileCache',
+            'class' => \yii\redis\Cache::class,
+            'redis' => 'redis',
         ],
         'log' => [
             'targets' => [
@@ -26,15 +27,23 @@ $config = [
             ],
         ],
         'db' => $db,
-    ],
-    'params' => $params,
-    /*
-    'controllerMap' => [
-        'fixture' => [ // Fixture generation command line.
-            'class' => 'yii\faker\FixtureController',
+        'redis' => [
+            'class' => \yii\redis\Connection::class,
+            'hostname' => getenv('REDIS_HOST') ?: 'redis',
+            'port' => (int) (getenv('REDIS_PORT') ?: 6379),
+        ],
+        'queue' => [
+            'class' => \yii\queue\redis\Queue::class,
+            'redis' => 'redis',
+            'channel' => 'default',
         ],
     ],
-    */
+    'params' => $params,
+    'controllerMap' => [
+        'queue' => [
+            'class' => \app\commands\QueueController::class,
+        ],
+    ],
 ];
 
 if (YII_ENV_DEV) {

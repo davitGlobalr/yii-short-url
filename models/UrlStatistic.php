@@ -12,7 +12,6 @@ use yii\behaviors\TimestampBehavior;
  *
  * @property int $id
  * @property int $url_id
- * @property int $count
  * @property string $ip_address
  * @property string $created_at
  *
@@ -50,7 +49,7 @@ class UrlStatistic extends ActiveRecord
     {
         return [
             [['url_id', 'ip_address'], 'required'],
-            [['url_id', 'count'], 'integer'],
+            [['url_id',], 'integer'],
             [['created_at'], 'safe'],
             [['ip_address'], 'string', 'max' => 255],
             [['url_id'], 'exist', 'skipOnError' => true, 'targetClass' => Url::class, 'targetAttribute' => ['url_id' => 'id']],
@@ -65,7 +64,6 @@ class UrlStatistic extends ActiveRecord
         return [
             'id' => 'ID',
             'url_id' => 'Url ID',
-            'count' => 'Count',
             'ip_address' => 'Ip Address',
             'created_at' => 'Created At',
         ];

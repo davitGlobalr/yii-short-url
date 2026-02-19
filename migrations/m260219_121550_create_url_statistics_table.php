@@ -15,7 +15,6 @@ class m260219_121550_create_url_statistics_table extends Migration
         $this->createTable('{{%url_statistics}}', [
             'id' => $this->primaryKey(),
             'url_id' => $this->integer(),
-            'count' => $this->integer()->defaultValue(0),
             'ip_address' => $this->string()->notNull(),
             'created_at' => $this->dateTime()->notNull(),
         ]);

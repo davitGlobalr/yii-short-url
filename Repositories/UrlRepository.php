@@ -16,4 +16,9 @@ readonly class UrlRepository
         return Url::getDb()->cache(fn() => Url::find()->where(['code' => $code])->one());
     }
 
+    public function getUrlByConditions(array $conditions)
+    {
+        return Url::getDb()->cache(fn() => Url::find()->where($conditions)->one());
+    }
+
 }

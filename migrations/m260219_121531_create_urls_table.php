@@ -17,6 +17,7 @@ class m260219_121531_create_urls_table extends Migration
             'original_url' => $this->string()->notNull(),
             'code' => $this->string()->notNull(),
             'status' => $this->smallInteger()->notNull()->defaultValue(1),
+            'redirect_count' => $this->integer()->notNull()->defaultValue(0),
             'created_at' => $this->dateTime()->notNull(),
         ]);
 

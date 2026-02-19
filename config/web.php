@@ -17,7 +17,8 @@ $config = [
             'cookieValidationKey' => 'LGQzWproiOPOkI5YDUfm_iuSNH_lnRgD',
         ],
         'cache' => [
-            'class' => 'yii\caching\FileCache',
+            'class' => \yii\redis\Cache::class,
+            'redis' => 'redis',
         ],
         'user' => [
             'identityClass' => 'app\models\User',
@@ -42,13 +43,23 @@ $config = [
             ],
         ],
         'db' => $db,
-
+        'redis' => [
+            'class' => \yii\redis\Connection::class,
+            'hostname' => getenv('REDIS_HOST') ?: 'redis',
+            'port' => (int) (getenv('REDIS_PORT') ?: 6379),
+            'retries' => 3,
+        ],
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
-                'r/<code:\w+>' => 'site/r',
+                'r/<code:\w+>' => 'redirect/index',
             ],
+        ],
+        'queue' => [
+            'class' => \yii\queue\redis\Queue::class,
+            'redis' => 'redis',
+            'channel' => 'default',
         ],
 
     ],

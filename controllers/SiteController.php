@@ -2,11 +2,9 @@
 
 namespace app\controllers;
 
-use app\models\UrlStatistic;
 use Random\RandomException;
 use Services\UrlService;
 use Yii;
-use yii\db\Exception;
 use yii\filters\AccessControl;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -16,7 +14,6 @@ use app\models\LoginForm;
 use app\models\ContactForm;
 use app\models\Url;
 use Da\QrCode\QrCode;
-use Enums\Status;
 
 class SiteController extends Controller
 {
@@ -201,30 +198,4 @@ class SiteController extends Controller
             ];
         }
     }
-
-    /**
-     * Redirect action for short URLs
-     *
-     * @param string $code
-     * @return Response
-     * @throws Exception
-     */
-    public function actionR($code)
-    {
-        $url = Url::find()->where(['code' => $code, 'status' => Status::APPROVED->value])->one();
-
-        if (!$url) {
-            throw new NotFoundHttpException('Url not found');
-        }
-
-        $statistic = new UrlStatistic();
-        $statistic->url_id = $url->id;
-        $statistic->ip_address = Yii::$app->request->userIP;
-        $statistic->count = 1;
-        $statistic->save();
-
-        return $this->redirect($url->original_url);
-    }
-
-
 }

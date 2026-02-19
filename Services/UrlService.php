@@ -73,4 +73,9 @@ readonly class UrlService
         return null;
     }
 
+    public function getUrlByConditions(array $conditions): ?Url
+    {
+        return $this->repository->getUrlByConditions($conditions);
+    }
+
 }
