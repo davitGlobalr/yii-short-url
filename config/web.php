@@ -13,7 +13,7 @@ $config = [
     ],
     'components' => [
         'request' => [
-            'cookieValidationKey' => getenv('COOKIE_VALIDATION_KEY') ?: '',
+            'cookieValidationKey' => getenv('COOKIE_VALIDATION_KEY') ?: 'LGQzWproiOPOkI5YDUfm_iuSNH_lnRgD',
         ],
         'cache' => [
             'class' => \yii\redis\Cache::class,
