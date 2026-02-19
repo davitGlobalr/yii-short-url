@@ -47,9 +47,20 @@ $config = [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                'r/<code:\w+>' => 'site/r',
             ],
         ],
 
+    ],
+    'container' => [
+        'definitions' => [
+            'Repositories\UrlRepository' => [
+                'class' => 'Repositories\UrlRepository',
+            ],
+            'Services\UrlService' => [
+                'class' => 'Services\UrlService',
+            ],
+        ],
     ],
     'params' => $params,
 ];
