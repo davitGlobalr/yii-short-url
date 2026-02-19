@@ -44,6 +44,10 @@ $this->params['breadcrumbs'][] = $this->title;
                 },
             ],
             [
+                'attribute' => 'redirect_count',
+                'label' => 'Redirects',
+            ],
+            [
                 'attribute' => 'created_at',
                 'format' => ['date', 'php:d.m.Y H:i'],
             ],
