@@ -9,8 +9,9 @@ use yii\db\Exception;
 use yii\queue\JobInterface;
 use yii\queue\Queue;
 
+
 /**
- * Job: запись статистики перехода по короткой ссылке.
+ *
  */
 class RecordUrlStatisticJob extends BaseObject implements JobInterface
 {

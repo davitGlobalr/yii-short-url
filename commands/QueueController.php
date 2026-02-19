@@ -5,8 +5,9 @@ namespace app\commands;
 use Yii;
 use yii\queue\redis\Command as RedisQueueCommand;
 
+
 /**
- * Команда очереди: подставляет компонент queue из приложения.
+ *
  */
 class QueueController extends RedisQueueCommand
 {

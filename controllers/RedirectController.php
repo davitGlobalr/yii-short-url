@@ -12,8 +12,9 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 
+
 /**
- * Контроллер редиректа по коротким ссылкам.
+ *
  */
 class RedirectController extends Controller
 {
