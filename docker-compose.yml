@@ -1,0 +1,122 @@
+services:
+  app:
+    build:
+      args:
+        user: developer
+        uid: 1000
+      context: ./
+      dockerfile: Dockerfile
+    image: yii-app
+    container_name: yii-app
+    restart: unless-stopped
+    working_dir: /var/www/
+    volumes:
+      - ./:/var/www
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-yii_db}
+      DB_USERNAME: ${DB_USERNAME:-short}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      VITE_APP_URL: http://localhost:5147
+      PARSER_SERVICE_URL: http://parser:3000
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - yii
+
+  db:
+    image: mysql:8.0
+    container_name: yii-mysql
+    restart: unless-stopped
+    ports:
+      - "33201:3306"
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-yii_db}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-password}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-password}
+      MYSQL_USER: ${DB_USERNAME:-short}
+    volumes:
+      - ./docker-compose/mysql/data:/var/lib/mysql
+      - ./docker-compose/mysql/logs:/var/log/mysql
+    networks:
+      - yii
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-p${DB_PASSWORD:-password}"]
+      retries: 3
+      timeout: 5s
+
+  nginx:
+    image: nginx:alpine
+    container_name: yii-nginx
+    restart: unless-stopped
+    ports:
+      - "8048:80"
+    volumes:
+      - ./:/var/www
+      - ./docker-compose/nginx:/etc/nginx/conf.d
+    depends_on:
+      - app
+    networks:
+      - yii
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: yii-phpmyadmin
+    ports:
+      - "8028:80"
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_ARBITRARY: 1
+    depends_on:
+      - db
+    networks:
+      - yii
+
+  redis:
+    image: redis:alpine
+    container_name: yii-redis-redis
+    restart: unless-stopped
+    volumes:
+      - ./docker-compose/redis/data:/data
+    ports:
+      - "16338:6379"
+    networks:
+      - yii
+
+  queue:
+    image: yii-app
+    container_name: yii-queue
+    restart: unless-stopped
+    working_dir: /var/www/
+    volumes:
+      - ./:/var/www
+    command: php artisan queue:work --tries=3 --timeout=300
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-yii_db}
+      DB_USERNAME: ${DB_USERNAME:-short}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      PARSER_SERVICE_URL: http://parser:3000
+    depends_on:
+      - app
+      - db
+      - redis
+    networks:
+      - yii
+
+networks:
+  yii:
+    driver: bridge
