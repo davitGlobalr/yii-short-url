@@ -17,9 +17,10 @@ RUN apk update && apk add --no-cache \
     unzip \
     shadow \
     nodejs \
-    npm
+    npm \
+    imagemagick-dev
 
-RUN pecl install redis && docker-php-ext-enable redis \
+RUN pecl install redis imagick && docker-php-ext-enable redis imagick \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install pdo pdo_mysql mbstring exif pcntl bcmath gd zip intl
 
