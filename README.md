@@ -68,6 +68,35 @@ docker compose exec app php yii queue/listen --verbose
 
 ---
 
+## Possible issues
+
+### Build failed on first run
+
+If the initial build did not complete successfully, run build and start again:
+
+```bash
+docker compose up -d --build
+```
+
+### Permission errors (e.g. "directory is not writable")
+
+The web process (php-fpm) must be able to write to `runtime/` and `web/assets/`. If you see errors like *"The directory is not writable by the Web process: .../web/assets"*, fix permissions on the host:
+
+```bash
+mkdir -p runtime web/assets
+chmod -R 777 runtime web/assets
+```
+
+Then restart the app container:
+
+```bash
+docker compose restart app
+```
+
+(The image’s entrypoint also sets these permissions at container start; if the problem persists, use the commands above.)
+
+---
+
 ## Environment variables
 
 All sensitive and environment-specific values are read from `.env` (see `.env.example`).
